@@ -24,3 +24,63 @@ fn tuple() {
 
     println!("{} {}", a, b);
 }
+
+#[test]
+fn vector() {
+    let mut data_one = vec!["batman", "superman", "lobo"];
+    println!("data: {:?}", data_one);
+    println!(
+        "length: {}, capacity: {}",
+        data_one.len(),
+        data_one.capacity()
+    );
+
+    data_one.pop();
+    println!("data: {:?}", data_one);
+    println!(
+        "length: {}, capacity: {}",
+        data_one.len(),
+        data_one.capacity()
+    );
+
+    data_one.remove(1);
+    println!("data: {:?}", data_one);
+    println!(
+        "length: {}, capacity: {}",
+        data_one.len(),
+        data_one.capacity()
+    );
+
+    data_one.push("constantine");
+    data_one.push("trigon");
+    data_one.push("darkseid");
+    println!("data: {:?}", data_one);
+    println!(
+        "length: {}, capacity: {}",
+        data_one.len(),
+        data_one.capacity()
+    );
+}
+
+#[test]
+fn vector_append() {
+    let mut result_one = vec![3, 1, 2];
+    result_one.append(&mut vec![4, 5]);
+    println!("data: {:?}", result_one);
+    println!(
+        "length: {}, capacity: {}",
+        result_one.len(),
+        result_one.capacity()
+    );
+}
+
+#[test]
+fn vector_ownership() {
+    let vec_ten = vec![1, 2, 3];
+    for e in &vec_ten {
+        print!("{e} ");
+    }
+    for i in 0..vec_ten.len() {
+        print!("{} ", vec_ten[i]);
+    }
+}
