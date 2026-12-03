@@ -1,18 +1,37 @@
 fn main() {
-    let numbers = [12, 16, 8, 3];
-    println!("numbers: {:?}, len: {}", numbers, numbers.len());
-    println!("numbers[0]: {:?}", numbers[0]);
-    println!("numbers[1]: {:?}", numbers[1]);
+    let res3 = calculate_box_volume3(20, 10, 5);
+    let message3 = format!("the box volume is {}", res3);
+    greet_custom_message("Damian", message3.as_str());
 
-    let slice_a = &numbers[1..4];
-    println!("slice_a: {:?}, len: {}", slice_a, slice_a.len());
-    println!("slice_a[0]: {:?}", slice_a[0]);
-    println!("slice_a[1]: {:?}", slice_a[1]);
+    println!("{}", get_score_message(100.0));
+    println!("{}", get_score_message(98.2));
+    println!("{}", get_score_message(33.12));
 
-    let slice_b = &slice_a[1..=2];
-    println!("slice_b: {:?}, len: {}", slice_b, slice_b.len());
-    println!("slice_b[0]: {:?}", slice_b[0]);
-    println!("slice_b[1]: {:?}", slice_b[1]);
+    println!("enter a message:");
+    let mut message = std::string::String::new();
+    let stdin_reader = std::io::stdin();
+    let reader_res = stdin_reader.read_line(&mut message);
+    if reader_res.is_err() {
+        println!("error! {:?}", reader_res.err());
+        return;
+    }
+    println!("message: {}", message);
+}
+fn get_score_message(score: f32) -> &'static str {
+    if score == 100.0 {
+        return "you got a perfect score!";
+    }
+    if score > 76.0 {
+        return "congrats, you passed the exam!";
+    }
+    "your score is below the passing grade"
+}
+
+fn calculate_box_volume3(width: i32, height: i32, length: i32) -> i32 {
+    width * height * length
+}
+fn greet_custom_message(name: &str, message: &str) {
+    println!("hi {name}, {message}");
 }
 
 #[test]
